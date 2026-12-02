@@ -48,7 +48,7 @@ const PROJECTS = [
       ar: "لوحة طقس متطورة: توقعات بالساعة وللأسبوع، جودة الهواء، حركة الشمس، وبحث عن أي مدينة.",
       en: "An advanced weather dashboard: hourly and weekly forecasts, air quality, sun movement, and search for any city."
     },
-    img: "assets/weather-dashboard.png",
+    img: "assets/weather-dashboard.webp",
     tags: ["Dashboard", "API"],
     live: "https://mhamad7dev.github.io/Advanced-Weather-Dashboard-/",
     code: "https://github.com/mhamad7dev/Advanced-Weather-Dashboard-"
@@ -59,7 +59,7 @@ const PROJECTS = [
       ar: "تطبيق طقس سريع بتصميم مناسب للموبايل: الطقس الحالي، الساعات الجاية، وتوقعات الأسبوع.",
       en: "A fast, mobile-friendly weather app: current conditions, the next few hours, and a weekly forecast."
     },
-    img: "assets/weather-app.png",
+    img: "assets/weather-app.webp",
     tags: ["Responsive", "API"],
     live: "https://mhamad7dev.github.io/Weather-App/",
     code: "https://github.com/mhamad7dev/Weather-App"
@@ -70,7 +70,7 @@ const PROJECTS = [
       ar: "موقع بورتفوليو بكيبورد ثلاثي الأبعاد تفاعلي، مبني بـ TypeScript وبيدعم العربي والإنجليزي.",
       en: "An interactive portfolio with a 3D keyboard, built with TypeScript and supporting Arabic and English."
     },
-    img: "assets/3d-portfolio.jpg",
+    img: "assets/3d-portfolio.webp",
     tags: ["TypeScript", "3D"],
     live: "",
     code: "https://github.com/mhamad7dev/3D-PORTFOLIO"

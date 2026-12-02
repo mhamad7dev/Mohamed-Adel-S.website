@@ -17,7 +17,7 @@ const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&
 
 const card = p => `
 <article class="card proj">
-  <img src="${p.img}" alt="${p.title}" loading="lazy">
+  <img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async">
   <div class="pb">
     <h3>${p.title}</h3>
     <p>${L(p.desc)}</p>
@@ -54,7 +54,7 @@ const tutorial = t => `
 const views = {
   home: () => `
 <section class="hero">
-  <div class="avatar"><img src="${SITE.photo}" alt="${SITE.name}"></div>
+  <div class="avatar"><img src="${SITE.photo}" alt="${SITE.name}" fetchpriority="high" decoding="async"></div>
   <h1>${SITE.name}</h1>
   <p class="role">${SITE.role}</p>
   <p class="bio">${L(SITE.bio)}</p>
