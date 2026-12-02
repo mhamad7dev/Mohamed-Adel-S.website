@@ -1,0 +1,127 @@
+/* ============ كل محتوى الموقع هون - عدّل هون بس ============ */
+/* كل نص مكتوب بلغتين: { ar: "...", en: "..." } */
+
+const UI = {
+  ar: {
+    nav_home: "الرئيسية", nav_projects: "مشاريعي", nav_learn: "شروحات برمجية",
+    projects: "مشاريعي", see: "شوف مشاريعي", learn: "شروحات برمجية",
+    open: "فتح المشروع", code: "الكود على GitHub", nolive: "بدون رابط مباشر",
+    hint: "اسحب يمين لعرض باقي المشاريع", back: "العودة إلى الشروحات",
+    nav_contact: "تواصل معي", contact: "تواصل معي", contact_btn: "تواصل معي",
+    contact_sub: "حابب نحكي أو تتابع شغلي؟ هدول روابطي:"
+  },
+  en: {
+    nav_home: "Home", nav_projects: "Projects", nav_learn: "Coding tutorials",
+    projects: "My projects", see: "View my projects", learn: "Coding tutorials",
+    open: "Open project", code: "Code on GitHub", nolive: "No live link",
+    hint: "Swipe to see more projects", back: "Back to tutorials",
+    nav_contact: "Contact", contact: "Contact me", contact_btn: "Contact me",
+    contact_sub: "Want to talk or follow my work? Here are my links:"
+  }
+};
+
+const SITE = {
+  name: "Mohamed Adel",
+  role: "Front-end Developer & Designer",
+  bio: {
+    ar: "بصمّم وبطوّر مواقع جذابة بتتجاوب مع كل أنواع الشاشات. عم تعلّم الباك إند باستمرار (APIs وربط المواقع بقواعد البيانات)، وخطتي الجاية تصميم برامج أندرويد متكاملة.",
+    en: "I design and build attractive websites that adapt to every screen size. I'm continuously learning back-end (APIs and connecting sites to databases), and my next goal is building complete Android apps."
+  },
+  photo: "assets/me.webp",
+  instagram: "https://www.instagram.com/mhamad.adil.dev",
+  github: "https://github.com/mhamad7dev"
+};
+
+/* صفحة التواصل: icon = tg أو gh أو ig. لإضافة رابط انسخ كتلة { ... } */
+const CONTACT = [
+  { icon: "tg", title: { ar: "قناتي على تيليغرام", en: "My Telegram channel" }, handle: "@Mhamad7Dev", url: "https://t.me/Mhamad7Dev" },
+  { icon: "gh", title: { ar: "حسابي على GitHub", en: "My GitHub" }, handle: "@mhamad7dev", url: "https://github.com/mhamad7dev" },
+  { icon: "ig", title: { ar: "حسابي على إنستغرام", en: "My Instagram" }, handle: "@mhamad.adil.dev", url: SITE.instagram }
+];
+
+/* لإضافة مشروع: انسخ كتلة { ... } وحطها بآخر القائمة (لا تنسى الفاصلة).
+   إذا ما في رابط مباشر خلّي live: "" */
+const PROJECTS = [
+  {
+    title: "Advanced Weather Dashboard",
+    desc: {
+      ar: "لوحة طقس متطورة: توقعات بالساعة وللأسبوع، جودة الهواء، حركة الشمس، وبحث عن أي مدينة.",
+      en: "An advanced weather dashboard: hourly and weekly forecasts, air quality, sun movement, and search for any city."
+    },
+    img: "assets/weather-dashboard.png",
+    tags: ["Dashboard", "API"],
+    live: "https://mhamad7dev.github.io/Advanced-Weather-Dashboard-/",
+    code: "https://github.com/mhamad7dev/Advanced-Weather-Dashboard-"
+  },
+  {
+    title: "Weather App",
+    desc: {
+      ar: "تطبيق طقس سريع بتصميم مناسب للموبايل: الطقس الحالي، الساعات الجاية، وتوقعات الأسبوع.",
+      en: "A fast, mobile-friendly weather app: current conditions, the next few hours, and a weekly forecast."
+    },
+    img: "assets/weather-app.png",
+    tags: ["Responsive", "API"],
+    live: "https://mhamad7dev.github.io/Weather-App/",
+    code: "https://github.com/mhamad7dev/Weather-App"
+  },
+  {
+    title: "3D Portfolio",
+    desc: {
+      ar: "موقع بورتفوليو بكيبورد ثلاثي الأبعاد تفاعلي، مبني بـ TypeScript وبيدعم العربي والإنجليزي.",
+      en: "An interactive portfolio with a 3D keyboard, built with TypeScript and supporting Arabic and English."
+    },
+    img: "assets/3d-portfolio.jpg",
+    tags: ["TypeScript", "3D"],
+    live: "",
+    code: "https://github.com/mhamad7dev/3D-PORTFOLIO"
+  }
+];
+
+/* لإضافة شرح: انسخ كتلة { ... } وغيّر المحتوى.
+   id: اسم قصير بالإنجليزي بدون مسافات (بيظهر برابط الصفحة)
+   demo: مثال حي بـ HTML (اختياري)   |   img: صورة توضيحية من مجلد assets (اختياري)
+   steps: الخطوات   |   code: الكود (بدون ترجمة) */
+const TUTORIALS = [
+  {
+    id: "glass-border",
+    title: { ar: "كيف تعمل بوردر من زجاج", en: "How to make a glass border" },
+    desc: { ar: "تأثير Glassmorphism بـ CSS فقط", en: "A Glassmorphism effect with CSS only" },
+    demo: '<div class="demo"><div class="glass-demo">Glass</div></div>',
+    img: "",
+    steps: {
+      ar: [
+        "حط العنصر فوق خلفية فيها ألوان أو صورة، لأن الزجاج بيحتاج شي يبيّن من وراه.",
+        "اعمل خلفية شبه شفافة باستخدام rgba.",
+        "أضف backdrop-filter مع blur لتغبيش اللي ورا العنصر.",
+        "حط بوردر رفيع شبه شفاف وظل خفيف."
+      ],
+      en: [
+        "Place the element over a colorful background or image, because glass needs something to show through.",
+        "Give it a semi-transparent background using rgba.",
+        "Add backdrop-filter with blur to blur what's behind the element.",
+        "Add a thin semi-transparent border and a soft shadow."
+      ]
+    },
+    code: ".glass {\n  background: rgba(255, 255, 255, 0.15);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.4);\n  border-radius: 20px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);\n}"
+  },
+  {
+    id: "gradient-text",
+    title: { ar: "كيف تعمل نص بألوان متدرجة", en: "How to make gradient text" },
+    desc: { ar: "تلوين الخط بتدرج بدل لون واحد", en: "Color your text with a gradient instead of one color" },
+    demo: '<div class="demo" style="background:#101a17"><div class="grad-demo">Gradient</div></div>',
+    img: "",
+    steps: {
+      ar: [
+        "حط التدرج كخلفية للنص باستخدام linear-gradient.",
+        "قصّ الخلفية على شكل الحروف بـ background-clip: text.",
+        "خلّي لون الخط شفاف حتى يبيّن التدرج."
+      ],
+      en: [
+        "Set the gradient as the text background using linear-gradient.",
+        "Clip the background to the letter shapes with background-clip: text.",
+        "Make the text color transparent so the gradient shows through."
+      ]
+    },
+    code: ".title {\n  background: linear-gradient(90deg, #9bbfa9, #d8c39a);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}"
+  }
+];
