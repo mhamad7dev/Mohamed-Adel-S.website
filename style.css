@@ -325,6 +325,18 @@ h2 {
   margin: 16px 0;
   background: linear-gradient(135deg, #5f8f78, #d8c39a 60%, #b8705f);
 }
+.demo .gray-to-color {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 2px solid whitesmoke;
+  border-radius: 12px;
+  filter: saturate(0%);
+  transition: filter 0.4s ease;
+}
+.demo .gray-to-color:hover {
+  filter: saturate(100%);
+}
 .glass-demo {
   padding: 26px 44px;
   border-radius: 20px;
