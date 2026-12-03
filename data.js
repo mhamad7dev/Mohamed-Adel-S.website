@@ -78,8 +78,8 @@ const PROJECTS = [
 ];
 
 /* لإضافة شرح: انسخ كتلة { ... } وغيّر المحتوى.
-   id: اسم قصير بالإنجليزي بدون مسافات (بيظهر برابط الصفحة)
-   demo: مثال حي بـ HTML (اختياري)   |   img: صورة توضيحية من مجلد assets (اختياري)
+    id: اسم قصير بالإنجليزي بدون مسافات (بيظهر برابط الصفحة)
+    demo: مثال حي بـ HTML (اختياري)   |   img: صورة توضيحية من مجلد assets (اختياري)
    steps: الخطوات   |   code: الكود (بدون ترجمة) */
 const TUTORIALS = [
   {
@@ -123,5 +123,42 @@ const TUTORIALS = [
       ]
     },
     code: ".title {\n  background: linear-gradient(90deg, #9bbfa9, #d8c39a);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}"
+  },
+  {
+    id: "gray-to-color-on-hover",
+    title: { ar: "تحويل الصورة من رمادي إلى ألوان عند المرور عليها", en: "Gray to color on hover on image" },
+    desc: { ar: "تأثير CSS يحوّل الصورة من رمادي إلى ألوان عند المرور عليها", en: "A CSS effect that turns an image from gray to color on hover" },
+    demo: '<div class="demo"><img class="gray-to-color" src="assets/sample-image.jpg" alt="Sample Image"></div>',
+    img: "assets/Gray To Color Image.jpg",
+    steps: {
+      ar: [
+        "ضع الصورة داخل عنصر يحتوي على فئة CSS لتطبيق التأثير.",
+        "استخدم filter: grayscale(100%) لجعل الصورة رمادية في الحالة العادية.",
+        "أضف تأثير الانتقال transition لتنعيم التحول.",
+        "عند المرور على العنصر، قم بإزالة التدرج الرمادي باستخدام filter: grayscale(0%)."
+      ],
+      en: [
+        "Place the image inside an element with a CSS class to apply the effect.",
+        "Use filter: grayscale(100%) to make the image gray in its normal state.",
+        "Add a transition effect to smooth the change.",
+        "On hover, remove the grayscale using filter: grayscale(0%)."
+      ]
+    },
+    code: `.gray-to-color {
+  filter: saturate(0%);
+  border: 2px solid whitesmoke;
+  height: min(45vh, 300px);
+  object-fit: cover;
+  border-radius: 12px;
+  position: relative;
+  transition: filter 0.4s ease, transform 0.4s ease;
+  cursor: pointer;
+}
+
+.gray-to-color:hover {
+  filter: saturate(100%);
+  z-index: 1;
+  transform: scale(1.2);
+}`
   }
 ];
