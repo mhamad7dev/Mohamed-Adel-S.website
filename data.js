@@ -128,20 +128,20 @@ const TUTORIALS = [
     id: "gray-to-color-on-hover",
     title: { ar: "تحويل الصورة من رمادي إلى ألوان عند المرور عليها", en: "Gray to color on hover on image" },
     desc: { ar: "تأثير CSS يحوّل الصورة من رمادي إلى ألوان عند المرور عليها", en: "A CSS effect that turns an image from gray to color on hover" },
-    demo: '<div class="demo"><img class="gray-to-color" src="assets/Gray To Color Image" alt="Sample Image"></div>',
+    demo: '<div class="demo"><img class="gray-to-color" src="assets/gray-to-color-image.webp" alt="Sample image"></div>',
     img: "",
     steps: {
       ar: [
         "ضع الصورة داخل عنصر يحتوي على فئة CSS لتطبيق التأثير.",
-        "استخدم filter: grayscale(100%) لجعل الصورة رمادية في الحالة العادية.",
+        "استخدم filter: saturate(0%) لجعل الصورة رمادية في الحالة العادية.",
         "أضف تأثير الانتقال transition لتنعيم التحول.",
-        "عند المرور على العنصر، قم بإزالة التدرج الرمادي باستخدام filter: grayscale(0%)."
+        "عند المرور على العنصر، أعد ألوان الصورة باستخدام filter: saturate(100%)."
       ],
       en: [
         "Place the image inside an element with a CSS class to apply the effect.",
-        "Use filter: grayscale(100%) to make the image gray in its normal state.",
+        "Use filter: saturate(0%) to make the image gray in its normal state.",
         "Add a transition effect to smooth the change.",
-        "On hover, remove the grayscale using filter: grayscale(0%)."
+        "On hover, restore the image colors using filter: saturate(100%)."
       ]
     },
     code: `.gray-to-color {
