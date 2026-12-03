@@ -128,7 +128,7 @@ const TUTORIALS = [
     id: "gray-to-color-on-hover",
     title: { ar: "تحويل الصورة من رمادي إلى ألوان عند المرور عليها", en: "Gray to color on hover on image" },
     desc: { ar: "تأثير CSS يحوّل الصورة من رمادي إلى ألوان عند المرور عليها", en: "A CSS effect that turns an image from gray to color on hover" },
-    demo: '<div class="demo"><img class="gray-to-color" src="assets/gray-to-color-image.webp" alt="Sample image"></div>',
+    demo: '<div class="demo gray-to-color-demo"><img class="gray-to-color" src="assets/gray-to-color-image.webp" alt="Sample image"></div>',
     img: "",
     steps: {
       ar: [

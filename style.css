@@ -334,6 +334,9 @@ h2 {
   filter: saturate(0%);
   transition: filter 0.4s ease;
 }
+.demo.gray-to-color-demo {
+  background: transparent;
+}
 .demo .gray-to-color:hover {
   filter: saturate(100%);
 }
