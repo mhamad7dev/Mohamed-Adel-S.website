@@ -175,7 +175,7 @@ const TUTORIALS = [
     <input class="emoji-rating-input" type="range" min="1" max="5" step="1" value="5" aria-label="Rate your experience">
   </div>
 </div>`,
-    img: "assets/emoji-rating.webp",
+    img: "",
     steps: {
       ar: [
         "العنصر الرئيسي يجمع مكونات التقييم، وميزة data-emoji-rating تساعد JavaScript على العثور عليه.",

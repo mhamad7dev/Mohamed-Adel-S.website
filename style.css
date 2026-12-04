@@ -420,6 +420,10 @@ pre {
 .code-examples {
   display: grid;
   gap: 16px;
+  min-width: 0;
+}
+.code-example {
+  min-width: 0;
 }
 .code-example h3 {
   margin: 0 0 8px;
