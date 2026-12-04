@@ -48,7 +48,13 @@ const tutorial = t => `
   ${t.demo || ""}
   ${t.img ? `<img class="tut-img" src="${t.img}" alt="${L(t.title)}">` : ""}
   <ol>${L(t.steps).map(s => `<li>${s}</li>`).join("")}</ol>
-  <pre><code>${esc(t.code)}</code></pre>
+  ${t.codeSnippets
+    ? `<div class="code-examples">${t.codeSnippets.map(snippet => `
+      <section class="code-example">
+        <h3>${L(snippet.title)}</h3>
+        <pre><code>${esc(snippet.code)}</code></pre>
+      </section>`).join("")}</div>`
+    : `<pre><code>${esc(t.code)}</code></pre>`}
 </section>`;
 
 const views = {
@@ -83,12 +89,32 @@ function render() {
   const [p, id] = (location.hash.slice(1) || "home").split("/");
   const t = p === "learn" && TUTORIALS.find(x => x.id === id);
   app.innerHTML = t ? tutorial(t) : (views[p] || views.home)();
+  initEmojiRating();
   document.querySelectorAll(".hero>*").forEach((e, i) => e.style.setProperty("--i", i));
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + p));
   $("#nav").classList.remove("open");
   $("#menu").setAttribute("aria-expanded", "false");
   scrollTo(0, 0);
   initCar();
+}
+
+function initEmojiRating() {
+  app.querySelectorAll("[data-emoji-rating]").forEach(card => {
+    const emoji = card.querySelector(".emoji-rating-emoji");
+    const comment = card.querySelector(".emoji-rating-comment");
+    const rating = card.querySelector(".emoji-rating-input");
+    const emojiArr = ["😡", "😞", "😐", "😊", "😍"];
+    const textArr = ["Very Bad", "Bad", "Okay", "Good", "super"];
+
+    const update = () => {
+      const value = Number(rating.value);
+      emoji.textContent = emojiArr[value - 1];
+      comment.textContent = textArr[value - 1];
+    };
+
+    rating.addEventListener("input", update);
+    update();
+  });
 }
 
 // انتقال زجاجي بين الصفحات: تغبيش ثم إظهار الصفحة الجديدة

@@ -160,5 +160,110 @@ const TUTORIALS = [
   z-index: 1;
   transform: scale(1.2);
 }`
+  },
+  {
+    id: "emoji-rating",
+    title: { ar: "تقييم بالإيموجي باستخدام Range", en: "Emoji rating with a range slider" },
+    desc: {
+      ar: "أنشئ مقياس تقييم تفاعليًا يتغير فيه الإيموجي والوصف مع تحريك شريط التقييم.",
+      en: "Create an interactive rating control that updates its emoji and label as the slider moves."
+    },
+    demo: `<div class="demo emoji-rating-demo">
+  <div class="emoji-rating-card" data-emoji-rating>
+    <div class="emoji-rating-emoji" aria-hidden="true">😍</div>
+    <p class="emoji-rating-comment" aria-live="polite">super</p>
+    <input class="emoji-rating-input" type="range" min="1" max="5" step="1" value="5" aria-label="Rate your experience">
+  </div>
+</div>`,
+    img: "assets/emoji-rating.webp",
+    steps: {
+      ar: [
+        "العنصر الرئيسي يجمع مكونات التقييم، وميزة data-emoji-rating تساعد JavaScript على العثور عليه.",
+        "العنصر emoji-rating-emoji يعرض الإيموجي المناسب لقيمة التقييم.",
+        "الفقرة emoji-rating-comment تعرض وصف التقييم، وaria-live تعلن تغييره لقارئات الشاشة.",
+        "حقل range يعطي المستخدم خمس درجات من 1 إلى 5، وتبدأ القيمة من 5."
+      ],
+      en: [
+        "The main container groups the rating controls, and data-emoji-rating lets JavaScript find it.",
+        "The emoji-rating-emoji element displays the emoji for the selected rating.",
+        "The emoji-rating-comment paragraph shows the rating label; aria-live announces updates to screen readers.",
+        "The range input provides five values from 1 to 5 and starts at 5."
+      ]
+    },
+    codeSnippets: [
+      {
+        title: { ar: "HTML", en: "HTML" },
+        code: `<div class="emoji-rating-demo">
+  <div class="emoji-rating-card" data-emoji-rating>
+    <div class="emoji-rating-emoji" aria-hidden="true">😍</div>
+    <p class="emoji-rating-comment" aria-live="polite">super</p>
+    <input
+      class="emoji-rating-input"
+      type="range"
+      min="1"
+      max="5"
+      step="1"
+      value="5"
+      aria-label="Rate your experience"
+    >
+  </div>
+</div>`
+      },
+      {
+        title: { ar: "CSS", en: "CSS" },
+        code: `.emoji-rating-demo {
+  display: grid;
+  place-items: center;
+  min-height: 330px;
+  padding: 24px;
+  background: linear-gradient(95deg, #1e7ea0, #4d96c7);
+}
+
+.emoji-rating-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 360px);
+  padding: 28px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+.emoji-rating-emoji {
+  font-size: 5rem;
+}
+
+.emoji-rating-comment {
+  font-size: 1.5rem;
+}
+
+.emoji-rating-input {
+  width: 100%;
+  height: 2rem;
+  accent-color: #167bea;
+}`
+      },
+      {
+        title: { ar: "JavaScript", en: "JavaScript" },
+        code: `const card = document.querySelector("[data-emoji-rating]");
+const emoji = card.querySelector(".emoji-rating-emoji");
+const comment = card.querySelector(".emoji-rating-comment");
+const rating = card.querySelector(".emoji-rating-input");
+
+const emojiArr = ["😡", "😞", "😐", "😊", "😍"];
+const textArr = ["Very Bad", "Bad", "Okay", "Good", "super"];
+
+function update() {
+  const value = Number(rating.value);
+  emoji.textContent = emojiArr[value - 1];
+  comment.textContent = textArr[value - 1];
+}
+
+rating.addEventListener("input", update);
+update();`
+      }
+    ]
   }
 ];
