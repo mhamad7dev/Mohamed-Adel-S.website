@@ -91,6 +91,15 @@ body::before {
   font-size: 18px;
   cursor: pointer;
 }
+#theme {
+  display: grid;
+  place-items: center;
+  color: var(--ac2);
+}
+#theme .theme-icon {
+  width: 23px;
+  height: 23px;
+}
 nav {
   position: fixed;
   top: 62px;

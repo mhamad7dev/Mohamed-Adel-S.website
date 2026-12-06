@@ -129,9 +129,25 @@ function route() {
 }
 
 try { root.dataset.theme = localStorage.getItem("theme") || "dark"; } catch (e) { root.dataset.theme = "dark"; }
+const themeIcons = {
+  sun: '<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>',
+  moon: '<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015c.405-.022.617.463.402.807A6.5 6.5 0 0 0 20.178 12.1c.344-.215.829-.003.807.402z"></path></svg>'
+};
+function updateThemeToggle() {
+  const isDark = root.dataset.theme === "dark";
+  const label = lang === "ar"
+    ? (isDark ? "تفعيل المظهر الفاتح" : "تفعيل المظهر الداكن")
+    : (isDark ? "Switch to light theme" : "Switch to dark theme");
+  const button = $("#theme");
+  button.innerHTML = isDark ? themeIcons.sun : themeIcons.moon;
+  button.setAttribute("aria-label", label);
+  button.title = label;
+}
+updateThemeToggle();
 $("#theme").onclick = () => {
   const t = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = t;
+  updateThemeToggle();
   try { localStorage.setItem("theme", t); } catch (e) {}
 };
 $("#lang").onclick = () => {
