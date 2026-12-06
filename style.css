@@ -388,6 +388,80 @@ h2 {
   color: #fff;
   font-weight: 700;
 }
+.crystal-stage {
+  min-height: 330px;
+  padding: 24px;
+  background: linear-gradient(135deg, #274b82, #315c91 55%, #1c3e70);
+}
+.crystal-card {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  width: min(100%, 512px);
+  min-height: 245px;
+  padding: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.03)
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-align: center;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.crystal-card h3 {
+  color: #dce8ff;
+  font-size: 1.25rem;
+}
+.crystal-card p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.crystal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.crystal-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05)
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 16px 36px rgba(0, 0, 0, 0.16);
+}
+.crystal-card:hover::before {
+  left: 150%;
+}
 .grad-demo {
   font-size: 2.2rem;
   font-weight: 700;

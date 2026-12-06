@@ -32,15 +32,12 @@ const SITE = {
   github: "https://github.com/mhamad7dev"
 };
 
-/* صفحة التواصل: icon = tg أو gh أو ig. لإضافة رابط انسخ كتلة { ... } */
 const CONTACT = [
   { icon: "tg", title: { ar: "قناتي على تيليغرام", en: "My Telegram channel" }, handle: "@Mhamad7Dev", url: "https://t.me/Mhamad7Dev" },
   { icon: "gh", title: { ar: "حسابي على GitHub", en: "My GitHub" }, handle: "@mhamad7dev", url: "https://github.com/mhamad7dev" },
   { icon: "ig", title: { ar: "حسابي على إنستغرام", en: "My Instagram" }, handle: "@mhamad.adil.dev", url: SITE.instagram }
 ];
 
-/* لإضافة مشروع: انسخ كتلة { ... } وحطها بآخر القائمة (لا تنسى الفاصلة).
-   إذا ما في رابط مباشر خلّي live: "" */
 const PROJECTS = [
   {
     title: "Advanced Weather Dashboard",
@@ -77,32 +74,112 @@ const PROJECTS = [
   }
 ];
 
-/* لإضافة شرح: انسخ كتلة { ... } وغيّر المحتوى.
-    id: اسم قصير بالإنجليزي بدون مسافات (بيظهر برابط الصفحة)
-    demo: مثال حي بـ HTML (اختياري)   |   img: صورة توضيحية من مجلد assets (اختياري)
-   steps: الخطوات   |   code: الكود (بدون ترجمة) */
 const TUTORIALS = [
   {
     id: "glass-border",
     title: { ar: "كيف تعمل بوردر من زجاج", en: "How to make a glass border" },
-    desc: { ar: "تأثير Glassmorphism بـ CSS فقط", en: "A Glassmorphism effect with CSS only" },
-    demo: '<div class="demo"><div class="glass-demo">Glass</div></div>',
+    desc: {
+      ar: "بطاقة زجاجية شفافة بحدود لامعة وانعكاس يتحرك عند المرور عليها.",
+      en: "A clear glass card with bright edges and a reflection that moves on hover."
+    },
+    demo: {
+      ar: `<div class="demo crystal-stage">
+  <div class="crystal-card" dir="rtl">
+    <h3>زجاج صافي (Crystal Glass)</h3>
+    <p>هالبطاقة بتبيّن اللي وراها بوضوح، وبتعتمد على انعكاس الحواف وتأثير التمرير لإبراز حدودها.</p>
+  </div>
+</div>`,
+      en: `<div class="demo crystal-stage">
+  <div class="crystal-card" dir="ltr">
+    <h3>Crystal Glass</h3>
+    <p>This card shows everything behind it clearly, relying on edge reflections and hover effects to highlight its boundaries.</p>
+  </div>
+</div>`
+    },
     img: "",
     steps: {
       ar: [
-        "حط العنصر فوق خلفية فيها ألوان أو صورة، لأن الزجاج بيحتاج شي يبيّن من وراه.",
-        "اعمل خلفية شبه شفافة باستخدام rgba.",
-        "أضف backdrop-filter مع blur لتغبيش اللي ورا العنصر.",
-        "حط بوردر رفيع شبه شفاف وظل خفيف."
+        "حط البطاقة فوق خلفية فيها ألوان أو صورة، حتى يبين اللي ورا الزجاج.",
+        "استخدم تدرجًا أبيض شبه شفاف للخلفية، وبوردر رفيع لتحديد الحواف.",
+        "أضف لمعانًا داخليًا وظلًا خفيفًا، واستخدم backdrop-filter لتغبيش الخلفية.",
+        "أضف طبقة انعكاس بـ ::before، وحرّكها عند المرور على البطاقة.",
+        "وقت الـ hover، ارفع البطاقة شوي وقوّي لمعان الحواف والظل."
       ],
       en: [
-        "Place the element over a colorful background or image, because glass needs something to show through.",
-        "Give it a semi-transparent background using rgba.",
-        "Add backdrop-filter with blur to blur what's behind the element.",
-        "Add a thin semi-transparent border and a soft shadow."
+        "Place the card over a colorful background or image so the scene behind the glass is visible.",
+        "Use a semi-transparent white gradient for the background and a thin border to define the edges.",
+        "Add an inner highlight and soft shadow, then blur the background with backdrop-filter.",
+        "Add a reflection layer with ::before and move it across the card on hover.",
+        "On hover, lift the card slightly and brighten its border and shadow."
       ]
     },
-    code: ".glass {\n  background: rgba(255, 255, 255, 0.15);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.4);\n  border-radius: 20px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);\n}"
+    codeSnippets: [
+      {
+        title: { ar: "HTML", en: "HTML" },
+        code: `<div class="crystal-card">
+  <h3>Crystal Glass</h3>
+  <p>A clear glass card with a soft reflection.</p>
+</div>`
+      },
+      {
+        title: { ar: "CSS", en: "CSS" },
+        code: `.crystal-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 360px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 25px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.01)
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  transition: all 0.35s ease;
+}
+
+.crystal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.crystal-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.03)
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 16px 36px rgba(0, 0, 0, 0.16);
+}
+
+.crystal-card:hover::before {
+  left: 150%;
+}`
+      }
+    ]
   },
   {
     id: "gradient-text",

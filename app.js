@@ -45,7 +45,7 @@ const tutorial = t => `
   <a class="back" href="#learn">${T("back")}</a>
   <h2>${L(t.title)}</h2>
   <p class="mu">${L(t.desc)}</p>
-  ${t.demo || ""}
+  ${L(t.demo) || ""}
   ${t.img ? `<img class="tut-img" src="${t.img}" alt="${L(t.title)}">` : ""}
   <ol>${L(t.steps).map(s => `<li>${s}</li>`).join("")}</ol>
   ${t.codeSnippets
