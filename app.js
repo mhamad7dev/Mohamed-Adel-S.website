@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s);
 const app = $("#app"), root = document.documentElement;
 let lang = "ar";
+let q = "", cat = ""; // حالة البحث والفلترة بصفحة الشروحات
 try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
 
 const L = x => (x && !Array.isArray(x) && typeof x === "object") ? x[lang] : x; // يختار النص حسب اللغة
@@ -13,7 +14,7 @@ const IC = {
   ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
   gh: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
 };
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const card = p => `
 <article class="card proj">
@@ -38,29 +39,30 @@ const swipe = () => `
 </div>
 <p class="hint">${T("hint")}</p>`;
 
-const list = () => TUTORIALS.map(t => `<a class="card tut" href="#learn/${t.id}"><b>${L(t.title)}</b><small>${L(t.desc)}</small></a>`).join("");
+const cats = () => [...new Set(TUTORIALS.map(t => t.cat).filter(Boolean))];
+const list = () => {
+  const r = TUTORIALS.filter(t => (!cat || t.cat === cat) && JSON.stringify([t.title, t.desc, t.cat]).toLowerCase().includes(q.trim().toLowerCase()));
+  return r.length ? r.map(t => `<a class="card tut" href="#learn/${t.id}"><span class="th"><b>${L(t.title)}</b>${t.isNew ? `<em class="new">${T("new")}</em>` : ""}</span><small>${L(t.desc)}</small>${t.cat ? `<span class="tag">${t.cat}</span>` : ""}</a>`).join("") : `<p class="mu">${T("none")}</p>`;
+};
+const chips = () => [["", T("all")], ...cats().map(c => [c, c])].map(([v, n]) => `<button class="chip glass${v === cat ? " on" : ""}" data-c="${v}">${n}</button>`).join("");
 
 const tutorial = t => `
 <section class="view">
   <a class="back" href="#learn">${T("back")}</a>
   <h2>${L(t.title)}</h2>
   <p class="mu">${L(t.desc)}</p>
-  ${L(t.demo) || ""}
+  <div class="acts">${t.reel ? `<a class="btn" href="${t.reel}" target="_blank" rel="noopener">${T("reel")}</a>` : ""}<button class="btn ghost" id="share">${T("share")}</button></div>
+  ${t.demo || ""}
+  ${t.controls ? `<div class="play glass"><b>${T("try")}</b>${t.controls.map(c => `<label><span>${L(c.label)}</span><input type="range" id="c-${c.id}" min="${c.min}" max="${c.max}" value="${c.value}"><output id="v-${c.id}"></output></label>`).join("")}</div>` : ""}
   ${t.img ? `<img class="tut-img" src="${t.img}" alt="${L(t.title)}">` : ""}
   <ol>${L(t.steps).map(s => `<li>${s}</li>`).join("")}</ol>
-  ${t.codeSnippets
-    ? `<div class="code-examples">${t.codeSnippets.map(snippet => `
-      <section class="code-example">
-        <h3>${L(snippet.title)}</h3>
-        <pre><code>${esc(snippet.code)}</code></pre>
-      </section>`).join("")}</div>`
-    : `<pre><code>${esc(t.code)}</code></pre>`}
+  <div class="code"><button class="copy glass" id="copy">${T("copy")}</button><pre><code id="code">${esc(t.code)}</code></pre></div>
 </section>`;
 
 const views = {
   home: () => `
 <section class="hero">
-  <div class="avatar"><img src="${SITE.photo}" alt="${SITE.name}" fetchpriority="high" decoding="async"></div>
+  <div class="avatar"><img src="${SITE.photo}" alt="${SITE.name}"></div>
   <h1>${SITE.name}</h1>
   <p class="role">${SITE.role}</p>
   <p class="bio">${L(SITE.bio)}</p>
@@ -74,7 +76,10 @@ const views = {
   projects: () => `<section class="view"><h2>${T("projects")}</h2>${swipe()}</section>`,
   contact: () => `<section class="view"><h2>${T("contact")}</h2><p class="mu">${T("contact_sub")}</p>
 <div class="cl-list">${CONTACT.map(c => `<a class="glass cl" href="${c.url}" target="_blank" rel="noopener"><span class="ico glass">${IC[c.icon]}</span><span class="tx"><b>${L(c.title)}</b><small>${c.handle}</small></span><span class="go">↗</span></a>`).join("")}</div></section>`,
-  learn: () => `<section class="view"><h2>${T("learn")}</h2>${list()}</section>`
+  learn: () => `<section class="view"><h2>${T("learn")}</h2>
+<input class="search glass" id="q" type="search" placeholder="${T("search")}" value="${esc(q)}">
+${cats().length > 1 ? `<div class="chips">${chips()}</div>` : ""}
+<div class="tl">${list()}</div></section>`
 };
 
 function setLang(l) {
@@ -85,36 +90,86 @@ function setLang(l) {
   $("#nav").innerHTML = ["home", "projects", "learn", "contact"].map(k => `<a href="#${k}">${T("nav_" + k)}</a>`).join("");
 }
 
+// سلايدرات "جرّب بنفسك" + زر نسخ الكود
+function copyText(txt, btn, back = T("copy")) {
+  const done = () => { btn.textContent = T("copied"); setTimeout(() => { btn.textContent = back; }, 1500); };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove(); done();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback);
+  else fallback();
+}
+
+function initTutorial(t) {
+  const demo = $(".demo"), code = $("#code");
+  if (t.controls) {
+    const upd = () => {
+      let out = t.code;
+      t.controls.forEach(c => {
+        const v = +($("#c-" + c.id).value / (c.div || 1)).toFixed(2) + (c.unit || "");
+        if (demo) demo.style.setProperty("--" + c.id, v);
+        $("#v-" + c.id).textContent = v;
+        out = out.split("{" + c.id + "}").join(v);
+      });
+      code.textContent = out;
+    };
+    t.controls.forEach(c => { $("#c-" + c.id).oninput = upd; });
+    upd();
+  }
+  $("#copy").onclick = () => copyText(code.textContent, $("#copy"));
+  $("#share").onclick = () => {
+    if (navigator.share) navigator.share({ title: L(t.title), url: location.href }).catch(() => {});
+    else copyText(location.href, $("#share"), T("share"));
+  };
+}
+
+// بحث وفلترة الشروحات
+function initLearn() {
+  const qi = $("#q");
+  if (!qi) return;
+  const upd = () => { $(".tl").innerHTML = list(); reveal(); };
+  qi.oninput = () => { q = qi.value; upd(); };
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    cat = b.dataset.c;
+    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+    upd();
+  });
+}
+
+// ظهور العناصر واحد ورا التاني (بيشتغل لما العنصر يدخل الشاشة)
+const io = new IntersectionObserver(es => {
+  es.filter(e => e.isIntersecting).forEach((e, j) => {
+    e.target.style.setProperty("--dl", j * 85 + "ms");
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.05 });
+
+function reveal() {
+  io.disconnect();
+  document.querySelectorAll(".hero, .view, .cl-list, .swipe, .soc, .tl").forEach(g =>
+    [...g.children].forEach(el => {
+      if (el.matches(".car, .soc, .cl-list, .swipe, .tl")) return;
+      el.classList.add("rv");
+      io.observe(el);
+    }));
+}
+
 function render() {
   const [p, id] = (location.hash.slice(1) || "home").split("/");
   const t = p === "learn" && TUTORIALS.find(x => x.id === id);
   app.innerHTML = t ? tutorial(t) : (views[p] || views.home)();
-  initEmojiRating();
-  document.querySelectorAll(".hero>*").forEach((e, i) => e.style.setProperty("--i", i));
+  reveal();
+  if (t) initTutorial(t);
+  initLearn();
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + p));
   $("#nav").classList.remove("open");
-  $("#menu").setAttribute("aria-expanded", "false");
   scrollTo(0, 0);
   initCar();
-}
-
-function initEmojiRating() {
-  app.querySelectorAll("[data-emoji-rating]").forEach(card => {
-    const emoji = card.querySelector(".emoji-rating-emoji");
-    const comment = card.querySelector(".emoji-rating-comment");
-    const rating = card.querySelector(".emoji-rating-input");
-    const emojiArr = ["😡", "😞", "😐", "😊", "😍"];
-    const textArr = ["Very Bad", "Bad", "Okay", "Good", "super"];
-
-    const update = () => {
-      const value = Number(rating.value);
-      emoji.textContent = emojiArr[value - 1];
-      comment.textContent = textArr[value - 1];
-    };
-
-    rating.addEventListener("input", update);
-    update();
-  });
 }
 
 // انتقال زجاجي بين الصفحات: تغبيش ثم إظهار الصفحة الجديدة
@@ -129,25 +184,9 @@ function route() {
 }
 
 try { root.dataset.theme = localStorage.getItem("theme") || "dark"; } catch (e) { root.dataset.theme = "dark"; }
-const themeIcons = {
-  sun: '<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>',
-  moon: '<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015c.405-.022.617.463.402.807A6.5 6.5 0 0 0 20.178 12.1c.344-.215.829-.003.807.402z"></path></svg>'
-};
-function updateThemeToggle() {
-  const isDark = root.dataset.theme === "dark";
-  const label = lang === "ar"
-    ? (isDark ? "تفعيل المظهر الفاتح" : "تفعيل المظهر الداكن")
-    : (isDark ? "Switch to light theme" : "Switch to dark theme");
-  const button = $("#theme");
-  button.innerHTML = isDark ? themeIcons.sun : themeIcons.moon;
-  button.setAttribute("aria-label", label);
-  button.title = label;
-}
-updateThemeToggle();
 $("#theme").onclick = () => {
   const t = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = t;
-  updateThemeToggle();
   try { localStorage.setItem("theme", t); } catch (e) {}
 };
 $("#lang").onclick = () => {
@@ -156,14 +195,8 @@ $("#lang").onclick = () => {
   try { localStorage.setItem("lang", l); } catch (e) {}
   render();
 };
-$("#menu").onclick = () => {
-  const isOpen = $("#nav").classList.toggle("open");
-  $("#menu").setAttribute("aria-expanded", String(isOpen));
-};
-$("#nav").onclick = () => {
-  $("#nav").classList.remove("open");
-  $("#menu").setAttribute("aria-expanded", "false");
-};
+$("#menu").onclick = () => $("#nav").classList.toggle("open");
+$("#nav").onclick = () => $("#nav").classList.remove("open");
 function initCar() {
   document.querySelectorAll(".car").forEach(car => {
     const sw = car.querySelector(".swipe"), cards = [...sw.children];
