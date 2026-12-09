@@ -94,8 +94,29 @@ body::before {
   cursor: pointer;
 }
 #theme {
-  font-size: 32px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ac2);
+  transition:
+    color 0.25s,
+    transform 0.2s,
+    border-color 0.25s;
+}
+[data-theme="light"] #theme {
+  color: var(--ac);
+}
+#theme svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+#theme:hover {
+  transform: rotate(-8deg);
+  border-color: var(--ac);
+}
+#theme:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
 }
 nav {
   position: fixed;
